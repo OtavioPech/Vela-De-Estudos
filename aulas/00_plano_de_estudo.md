@@ -1,4 +1,4 @@
-﻿# Plano de Estudo - Vela de Estudos (Sem IA)
+﻿# Plano de Estudo - Vela de Estudos
 
 Este plano é para quem sabe o básico de programação e quer aprender a montar um app desktop com Python + web.
 
@@ -44,9 +44,4 @@ Este plano é para quem sabe o básico de programação e quer aprender a montar
 3. Gerar `.exe`.
 4. Testar em outra máquina.
 
-## Etapa 7 - Publicação no GitHub
 
-1. Criar `.gitignore`.
-2. Revisar README.
-3. Fazer commits organizados.
-4. Publicar no repositório remoto.
