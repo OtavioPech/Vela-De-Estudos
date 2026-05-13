@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vela de Estudos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-shapes" aria-hidden="true">
+    <span class="shape s1"></span>
+    <span class="shape s2"></span>
+    <span class="shape s3"></span>
+  </div>
+
+  <div class="app-shell">
+  <main class="app" id="appCard">
+    <h1>Vela de Estudos</h1>
+    <p class="subtitle">Respire fundo, mantenha o foco e deixe a chama guiar seu ritmo.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="timerTab">Timer</button>
+      <button class="tab" data-tab="configTab">Configurações</button>
+    </div>
+
+    <section class="tab-panel active" id="timerTab">
+      <section class="candle-area">
+        <div class="ambient-glow"></div>
+
+        <svg class="ambience" viewBox="0 0 260 320" aria-hidden="true">
+          <defs>
+            <radialGradient id="halo" cx="50%" cy="35%" r="48%">
+              <stop offset="0%" stop-color="#B565A7" stop-opacity="0.35"/>
+              <stop offset="55%" stop-color="#8FB996" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#3D5A5B" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8"/>
+            </filter>
+          </defs>
+          <circle cx="130" cy="100" r="92" fill="url(#halo)" filter="url(#blur)"></circle>
+        </svg>
+
+        <div class="candle-wrap">
+          <svg id="candle" viewBox="0 0 220 320" role="img" aria-label="Vela virtual de estudos">
+            <defs>
+              <linearGradient id="waxGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F4EDE4" />
+                <stop offset="100%" stop-color="#DCCFC1" />
+              </linearGradient>
+              <linearGradient id="bodyShadow" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#8f7f6f" stop-opacity="0.25" />
+              </linearGradient>
+              <filter id="flameGlow" x="-200%" y="-200%" width="500%" height="500%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <clipPath id="waxClip">
+                <rect id="waxLevel" x="55" y="78" width="110" height="190" rx="24" ry="24" />
+              </clipPath>
+            </defs>
+
+            <ellipse cx="110" cy="280" rx="65" ry="16" fill="#000" opacity="0.18" />
+            <rect x="55" y="78" width="110" height="190" rx="24" fill="#c9b8a5" opacity="0.35" />
+
+            <g clip-path="url(#waxClip)">
+              <rect x="55" y="78" width="110" height="190" rx="24" fill="url(#waxGradient)" />
+              <path d="M55 94 C75 83, 100 102, 126 93 C142 87, 156 97, 165 92 L165 140 L55 140 Z" fill="url(#bodyShadow)" opacity="0.35" />
+            </g>
+
+            <rect x="104" y="55" width="12" height="28" rx="6" fill="#5f4a3e" />
+
+            <g id="flameGroup" transform="translate(110 46)">
+              <ellipse id="flameGlowCore" cx="0" cy="0" rx="17" ry="24" fill="#FFD07A" opacity="0.4" filter="url(#flameGlow)" />
+              <path id="flameOuter" d="M0 -25 C15 -8, 14 10, 0 20 C-14 10, -15 -8, 0 -25 Z" fill="#FFA94D"/>
+              <path id="flameInner" d="M0 -16 C8 -7, 7 6, 0 12 C-7 6, -8 -7, 0 -16 Z" fill="#FFF1A8"/>
+            </g>
+          </svg>
+        </div>
+
+        <div id="particles" aria-hidden="true"></div>
+      </section>
+
+      <section class="info">
+        <div id="clock">00:00:00</div>
+        <div id="status">Pronta para acender.</div>
+        <div id="message" class="hidden">Parabéns. Você concluiu mais um ciclo de foco.</div>
+      </section>
+
+      <section class="controls">
+        <button id="startBtn">Iniciar</button>
+        <button id="pauseBtn">Pausar</button>
+        <button id="resumeBtn">Continuar</button>
+        <button id="resetBtn">Resetar</button>
+        <button id="addBtn">Adicionar tempo</button>
+      </section>
+    </section>
+
+    <section class="tab-panel" id="configTab">
+      <div class="config-card">
+        <h2>Tempo da vela</h2>
+        <div class="triple">
+          <label>Horas<input type="number" id="cfgHours" min="0" value="0"></label>
+          <label>Minutos<input type="number" id="cfgMinutes" min="0" value="25"></label>
+          <label>Segundos<input type="number" id="cfgSeconds" min="0" value="0"></label>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <h2>Tempo aleatório (X a Y)</h2>
+        <div class="triple">
+          <label>Mín. (min)<input type="number" id="randMin" min="1" value="20"></label>
+          <label>Máx. (min)<input type="number" id="randMax" min="1" value="40"></label>
+          <label>&nbsp;<button id="randomBtn" class="small">Sortear e aplicar</button></label>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <h2>Tempo de adição</h2>
+        <div class="triple">
+          <label>Horas<input type="number" id="addHours" min="0" value="0"></label>
+          <label>Minutos<input type="number" id="addMinutes" min="0" value="5"></label>
+          <label>Segundos<input type="number" id="addSeconds" min="0" value="0"></label>
+        </div>
+      </div>
+
+      <p class="hint">Defina os tempos aqui e volte para a aba Timer.</p>
+    </section>
+  </main>
+  </div>
+
+  <audio id="finishSound" preload="auto" src="sounds/finish.mp3"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
