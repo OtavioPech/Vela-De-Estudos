@@ -1,4 +1,4 @@
-﻿# Tutorial Completo: Como Criar o Vela de Estudos do Zero (Sem IA)
+﻿# Tutorial Completo: Como Criar o Vela de Estudos do Zero
 
 Este tutorial foi feito para iniciantes/intermediários que conhecem apenas o básico de programação.
 
@@ -100,8 +100,7 @@ Partes principais:
 ### 5.2 `ui/style.css`
 
 Objetivo:
-- criar identidade visual aconchegante;
-- usar paleta verde/roxo escuro;
+- criar identidade visual ;
 - aplicar glassmorphism leve;
 - manter proporção em diferentes resoluções.
 
@@ -207,39 +206,7 @@ Saída esperada:
 
 ---
 
-## 9. Organizar para GitHub
-
-### 9.1 Criar `.gitignore`
-
-Ignorar:
-- `build/`
-- `dist/`
-- `__pycache__/`
-- ambientes virtuais.
-
-### 9.2 Inicializar Git
-
-```powershell
-git init
-git add .
-git commit -m "feat: projeto Vela de Estudos para fins educacionais"
-```
-
-### 9.3 Publicar no GitHub
-
-1. Criar repositório no GitHub.
-2. Copiar URL do repositório.
-3. No terminal:
-
-```powershell
-git remote add origin SUA_URL_AQUI
-git branch -M main
-git push -u origin main
-```
-
----
-
-## 10. Como estudar este projeto na prática
+## 9. Como estudar este projeto na prática
 
 Sugestão de treino:
 1. Refaça só o timer local em JS.
@@ -251,7 +218,7 @@ Esse ciclo acelera muito o aprendizado de estrutura e organização.
 
 ---
 
-## 11. Dúvidas comuns
+## 10. Dúvidas comuns
 
 ### "Meu app abre e fecha"
 - Verifique se Python e dependências estão instaladas.
